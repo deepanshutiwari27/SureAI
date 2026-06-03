@@ -1,0 +1,215 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #fff7d8;
+  color: #17120f;
+}
+
+.dark body {
+  background: #201816;
+  color: #fff7d8;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: #ff654f66;
+  color: #17120f;
+}
+
+.dark ::selection {
+  background: #ff654f88;
+  color: #fff7d8;
+}
+
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-forest/30 focus:border-forest dark:focus:ring-forest/30 dark:focus:border-forest;
+}
+
+.chat-select {
+  @apply h-10 rounded-lg border-2 border-line bg-white px-3 text-sm text-ink shadow-sm focus-ring dark:border-night-line dark:bg-night-panel dark:text-zinc-100;
+}
+
+.chat-panel {
+  @apply border-2 border-line bg-white shadow-panel dark:border-night-line dark:bg-night-panel dark:shadow-none;
+}
+
+/* ChatGPT-style scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c5c5d2;
+  border-radius: 3px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #565869;
+}
+
+/* Smooth transitions for interactive elements */
+a, button, input, select, textarea {
+  transition: all 0.15s ease;
+}
+
+.brand-display {
+  font-family: Impact, "Arial Black", "Trebuchet MS", ui-sans-serif, system-ui, sans-serif;
+  color: #ff654f;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  -webkit-text-stroke: 1.5px #17120f;
+  text-shadow: 4px 4px 0 #17120f;
+}
+
+.sticker-card {
+  border: 2px solid #17120f;
+  background: #fffdf0;
+  box-shadow: 8px 8px 0 #17120f;
+}
+
+.sticker-button {
+  border: 2px solid #17120f;
+  background: #ff654f;
+  color: #fffdf0;
+  box-shadow: 5px 5px 0 #17120f;
+}
+
+.sticker-button:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 #17120f;
+}
+
+/* Premium Glassmorphism Panel */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(229, 229, 229, 0.8);
+}
+
+.dark .glass-panel {
+  background: rgba(47, 47, 47, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(68, 70, 84, 0.60);
+}
+
+/* Fade slide animation */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Prose/code styles for model responses */
+.prose-custom p {
+  margin-bottom: 0.75rem;
+  line-height: 1.625;
+}
+
+.prose-custom ul, .prose-custom ol {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  padding-left: 1.25rem;
+  list-style-type: disc;
+}
+
+.prose-custom ol {
+  list-style-type: decimal;
+}
+
+.prose-custom li {
+  margin-bottom: 0.25rem;
+}
+
+.prose-custom pre {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+  background: #1e1e24;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #ececec;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark .prose-custom pre {
+  background: #121214;
+}
+
+.prose-custom code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+  background: rgba(0, 0, 0, 0.05);
+  padding: 0.15rem 0.3rem;
+  border-radius: 0.375rem;
+  font-weight: 500;
+}
+
+.dark .prose-custom code {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.prose-custom pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+/* Sleek border gradient helper */
+.gradient-border-forest {
+  position: relative;
+  background-clip: padding-box;
+}
+
+.gradient-border-forest::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  z-index: -1;
+  margin: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #10a37f, #3b82f6);
+}
